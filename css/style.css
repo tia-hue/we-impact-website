@@ -6397,3 +6397,12 @@ body.gala-bg #sponsor .press-line a:hover { color: #fff; }
 
 /* Lining figures everywhere in the invite pop-up (Playfair defaults to old-style numerals) */
 .gala-invite, .gala-invite * { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1, "onum" 0; }
+/* Pop-up sub line: allow wrapping on phones (it inherits nowrap from .invite-line) */
+.gala-invite .invite-line-sub { white-space: normal; text-wrap: balance; overflow-wrap: anywhere; max-width: 100%; }
+@media (max-width: 560px) {
+  .gala-invite .invite-line-sub { letter-spacing: 0.08em; font-size: 0.8rem; line-height: 1.5; padding: 0 0.5rem; }
+}
+@media (max-width: 560px) {
+  .gala-invite .invite-meta { letter-spacing: 0.12em; font-size: 0.68rem; gap: 0.5rem; }
+  .gala-invite .invite-date { letter-spacing: 0.16em; }
+}
