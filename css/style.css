@@ -6406,3 +6406,16 @@ body.gala-bg #sponsor .press-line a:hover { color: #fff; }
   .gala-invite .invite-meta { letter-spacing: 0.12em; font-size: 0.68rem; gap: 0.5rem; }
   .gala-invite .invite-date { letter-spacing: 0.16em; }
 }
+
+/* Site-wide: lining figures everywhere. Playfair Display defaults to old-style
+   numerals (5 and 7 sink below the line); brand rule is lining figures. */
+html { font-variant-numeric: lining-nums; }
+h1, h2, h3, h4, .section-title, .price, .countup, blockquote, .pull { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1, "onum" 0; }
+
+/* Contrast: gold buttons on the dark gala/pop-up styling need dark text
+   (cream on #c2a962 measured 1.7:1; dark green on gold is ~7:1) */
+body.gala-bg .btn-primary,
+.gala-invite .btn-primary { color: #14301f; }
+body.gala-bg .btn-primary:hover,
+.gala-invite .btn-primary:hover { color: #0c2216; }
+body.gala-bg .nav-links a.nav-cta { color: #14301f; }
