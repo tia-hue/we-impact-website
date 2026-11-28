@@ -3364,6 +3364,8 @@ body.gala-bg .program-caps { color: var(--gala-gold-mid); }
 
 .gala-invite .invite-line-sub {
   font-family: var(--serif);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1, "onum" 0;
   font-size: clamp(0.82rem, 2.8vw, 0.95rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -6392,3 +6394,6 @@ body.gala-bg #sponsor .press-line a:hover { color: #fff; }
   max-width: none;
 }
 @media (max-width: 520px) { .staff-title { white-space: normal; } }
+
+/* Lining figures everywhere in the invite pop-up (Playfair defaults to old-style numerals) */
+.gala-invite, .gala-invite * { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1, "onum" 0; }

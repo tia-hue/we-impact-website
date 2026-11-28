@@ -1,0 +1,92 @@
+/* Post-gala pages: gala recap, Frank's Year, Partner, Founding 100, Leadership.
+   Shares the brand tokens from style.css. */
+.recap-hero-photo{max-width:980px;margin:2rem auto 0;border-radius:16px;overflow:hidden;box-shadow:0 18px 44px rgba(16,48,32,.22)}
+.recap-hero-photo img{display:block;width:100%;height:auto}
+.recap-hero-photo figcaption{background:#fff;padding:.8rem 1.1rem;font-size:.9rem;color:#4a5a52;text-align:center}
+
+.story-split{display:grid;grid-template-columns:1.05fr 1fr;gap:2.6rem;align-items:center}
+.story-split img{width:100%;height:auto;border-radius:14px;box-shadow:0 12px 30px rgba(16,48,32,.16);display:block}
+.story-split .story-copy p{margin:0 0 1rem;line-height:1.7}
+.story-split .story-copy .pull{font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;line-height:1.35;color:#163d2b;margin:1.2rem 0}
+@media(max-width:860px){.story-split{grid-template-columns:1fr;gap:1.6rem}}
+
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem}
+.gallery-grid button{padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;overflow:hidden;aspect-ratio:4/3}
+.gallery-grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+.gallery-grid button:hover img,.gallery-grid button:focus-visible img{transform:scale(1.04)}
+@media(max-width:760px){.gallery-grid{grid-template-columns:repeat(2,1fr)}}
+.lightbox{position:fixed;inset:0;background:rgba(8,20,14,.92);display:none;align-items:center;justify-content:center;z-index:9999;padding:3vw}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:88vh;border-radius:8px}
+.lightbox button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;width:46px;height:46px;font-size:1.4rem;cursor:pointer}
+.lightbox .lb-close{top:18px;right:18px}.lightbox .lb-prev{left:18px;top:50%}.lightbox .lb-next{right:18px;top:50%}
+
+.thanks-wall{max-width:1000px;margin:1.6rem auto 0;border-radius:14px;overflow:hidden;box-shadow:0 10px 28px rgba(16,48,32,.12);background:#fff}
+.thanks-wall img{display:block;width:100%;height:auto}
+
+.interest-card{max-width:620px;margin:1.6rem auto 0;background:#fff;border:1px solid rgba(34,102,68,.16);border-radius:16px;padding:1.6rem 1.6rem 1.4rem;box-shadow:0 10px 26px rgba(16,48,32,.08)}
+.interest-card .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:560px){.interest-card .form-row{grid-template-columns:1fr}}
+.interest-card label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem;color:#163d2b}
+.interest-card input{width:100%;padding:.8rem .9rem;border:1px solid rgba(34,102,68,.25);border-radius:10px;font:inherit;background:#fbfaf6}
+.interest-card .btn{width:100%;margin-top:1rem}
+.interest-card .fine{font-size:.82rem;color:#5d6a63;text-align:center;margin:.8rem 0 0}
+
+.timeline{max-width:760px;margin:1.8rem auto 0;position:relative;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:.55rem;top:.3rem;bottom:.3rem;width:2px;background:linear-gradient(#226644,#B89A5A)}
+.tl-item{position:relative;margin:0 0 1.6rem}
+.tl-item::before{content:"";position:absolute;left:-1.72rem;top:.35rem;width:14px;height:14px;border-radius:50%;background:#226644;box-shadow:0 0 0 4px #e6f1ea}
+.tl-item.soon::before{background:#fff;border:2px solid #B89A5A;box-shadow:none}
+.tl-date{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#B89A5A}
+.tl-item h3{margin:.2rem 0 .3rem;font-family:"Playfair Display",Georgia,serif;color:#163d2b}
+.tl-item p{margin:0;color:#4a5a52}
+
+.pillars3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+.pillars3 .p3{background:#fff;border:1px solid rgba(34,102,68,.14);border-radius:14px;padding:1.3rem 1.3rem 1.2rem;text-align:left}
+.pillars3 .p3 b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;color:#226644;letter-spacing:.04em}
+.pillars3 .p3 span{color:#4a5a52}
+@media(max-width:760px){.pillars3{grid-template-columns:1fr}}
+
+.ptypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.4rem}
+.ptype{background:#fff;border:1px solid rgba(34,102,68,.14);border-radius:14px;padding:1.2rem}
+.ptype h3{margin:0 0 .35rem;font-size:1.1rem;color:#163d2b}
+.ptype p{margin:0;font-size:.95rem;color:#4a5a52}
+
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.6rem}
+@media(max-width:980px){.levels{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.levels{grid-template-columns:1fr}}
+.level{background:#fff;border:1px solid rgba(34,102,68,.16);border-radius:16px;padding:1.5rem 1.3rem;display:flex;flex-direction:column}
+.level.featured{background:#174a31;color:#fff;border-color:#174a31}
+.level .lv-name{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#B89A5A}
+.level .lv-price{font-family:"Playfair Display",Georgia,serif;font-size:2.1rem;color:#226644;margin:.3rem 0 .8rem}
+.level.featured .lv-price{color:#fff}
+.level ul{margin:0;padding-left:1.1rem;font-size:.95rem;line-height:1.55}
+.level li{margin:.3rem 0}
+
+.titles{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1.4rem}
+@media(max-width:760px){.titles{grid-template-columns:1fr}}
+.title-card{background:#fff;border:1px solid rgba(34,102,68,.16);border-radius:14px;padding:1.3rem 1.4rem;display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.title-card h3{margin:0 0 .25rem;font-size:1.1rem;color:#163d2b}
+.title-card p{margin:0;font-size:.93rem;color:#4a5a52}
+.title-card .tc-price{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;color:#226644;white-space:nowrap}
+
+.wall{max-width:900px;margin:1.8rem auto 0;min-height:220px;border:2px dashed rgba(184,154,90,.55);border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;background:linear-gradient(180deg,#fffdf7,#f6f1e4)}
+.wall p{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;color:#163d2b;margin:0}
+.wall span{display:block;font-family:inherit;font-size:.95rem;color:#5d6a63;margin-top:.5rem}
+
+.paths2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.6rem}
+@media(max-width:760px){.paths2{grid-template-columns:1fr}}
+.path2{background:#fff;border:1px solid rgba(34,102,68,.16);border-radius:16px;padding:1.6rem}
+.path2.dark{background:#174a31;color:#fff;border-color:#174a31}
+.path2 .tag{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#B89A5A}
+.path2 h3{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;margin:.3rem 0 .7rem}
+.path2 ul{margin:0;padding-left:1.1rem;line-height:1.6}
+.names-placeholder{max-width:900px;margin:1.6rem auto 0;text-align:center;color:#5d6a63;font-style:italic}
+
+/* Small note directly under a story photo */
+#frank .photo-note{margin:.6rem 0 0;font-family:var(--sans);font-size:.85rem;line-height:1.45;color:rgba(250,246,236,.75);font-style:italic;text-align:center}
+/* Pull quote on the dark gala background: brand gold so it stands out */
+body.gala-bg .story-split .story-copy .pull, #frank .pull{color:#e8d9b0;font-style:italic;text-shadow:0 1px 10px rgba(0,0,0,.25)}
+/* "Follow Frank's year": smaller, translucent gold */
+#frank .btn-follow{background:rgba(212,180,105,.22);border:1px solid rgba(232,217,176,.55);color:#f3e6c2;padding:.55rem 1.25rem;font-size:.85rem;box-shadow:none;backdrop-filter:blur(4px)}
+#frank .btn-follow:hover,#frank .btn-follow:focus-visible{background:rgba(212,180,105,.38);color:#fff}
