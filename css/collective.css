@@ -559,7 +559,6 @@ body.collective-page :focus-visible {
   margin: 0;
   overflow: hidden;
   aspect-ratio: 2 / 1;
-  max-height: 88vh;
   width: 100%;
   background: #1a1f26;
 }
@@ -567,8 +566,9 @@ body.collective-page :focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 45%;
-  transform: translate3d(0, var(--py, 0px), 0) scale(1.06);
+  object-position: 50% 50%;
+  /* full width, never scaled: everyone in the group photo stays in frame; the image is 1.8:1 so it has vertical room for the parallax */
+  transform: translate3d(0, var(--py, 0px), 0);
   will-change: transform;
 }
 .ic-photo-cap {
@@ -1066,7 +1066,7 @@ html:not(.ic-scroll) .ic-w.is-key { color: var(--ic-chart); }
   .ic-founder:nth-child(even of .ic-founder) .ic-founder-name span { margin-left: 0; border-radius: 0 14px 14px 0; }
   .ic-echo,
   .ic-founder:nth-child(even of .ic-founder) .ic-echo { --es: 92vw; left: auto; right: -34vw; top: -26vw; }
-  .ic-photo-frame { aspect-ratio: 16 / 11; }
+  .ic-photo-frame { aspect-ratio: 2 / 1; }
   .ic-photo-cap { grid-template-columns: minmax(0, 1fr); }
   .ic-photo-meta { align-items: flex-start; }
 }
