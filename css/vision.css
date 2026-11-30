@@ -62,7 +62,7 @@
 
 /* B · Photo: the gala stage behind, a deep green veil, centred type */
 .v-hero--b{background:#0f2a1d;text-align:center;padding:clamp(7rem,15vw,11rem) 0 clamp(6rem,12vw,9rem)}
-.v-hero--b .v-hero-photo{display:block;position:absolute;inset:0;z-index:0;background:url(../assets/gala/gala-p2433489.jpg) center 40%/cover no-repeat;animation:v-kb 24s ease-out forwards}
+.v-hero--b .v-hero-photo{display:block;position:absolute;inset:0;z-index:0;background:url(../assets/gala/gala-p2433489.jpg?v=2) center 40%/cover no-repeat;animation:v-kb 24s ease-out forwards}
 .v-hero--b .v-hero-glow{z-index:1;background:linear-gradient(180deg,rgba(12,33,22,.78),rgba(12,33,22,.88) 60%,#0f2a1d)}
 .v-hero--b .v-hero-copy{margin:0 auto;max-width:44rem}
 .v-hero--b .v-title{color:#fbf6ea}.v-hero--b .v-title em{color:#e3c47e}
