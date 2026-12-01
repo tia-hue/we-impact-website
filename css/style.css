@@ -191,8 +191,17 @@ section[id], div[id] { scroll-margin-top: 84px; }
 .nav-links a:hover { color: var(--green-dark); background: var(--sage-soft); }
 
 .nav-links a.active { color: var(--green-deep); font-weight: 600; }
-.nav-links a.nav-giving { color: #8a6d2f; font-weight: 600; }
-.nav-links a.nav-giving:hover { color: var(--green-deep); }
+.nav-links a.nav-giving { color: #8a6d2f; font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; position: relative; overflow: hidden; isolation: isolate; transition: color .25s, background .25s; }
+.nav-links a.nav-giving::before { content: ""; width: 20px; height: 20px; flex: none; background: url("../assets/giving/hat-mark-green-96.png") no-repeat center / contain; transition: transform .3s; }
+.nav-links a.nav-giving::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; transition: opacity .25s;
+  background-color: #1d5a3a;
+  background-image: radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.6px), radial-gradient(circle, rgba(255,255,255,.7) 1.2px, transparent 1.8px), radial-gradient(circle, rgba(255,255,255,.85) .8px, transparent 1.4px);
+  background-size: 22px 22px, 31px 31px, 17px 17px; background-position: 0 0, 11px 7px, 5px 13px; }
+.nav-links a.nav-giving:hover, .nav-links a.nav-giving[aria-current="page"]:hover { color: #FAF6EC; background: transparent; }
+.nav-links a.nav-giving:hover::after { opacity: 1; animation: navSnow 2.4s linear infinite; }
+.nav-links a.nav-giving:hover::before { transform: rotate(-8deg) scale(1.08); background-image: url("../assets/giving/hat-mark-paper-96.png"); }
+@keyframes navSnow { from { background-position: 0 0, 11px 7px, 5px 13px; } to { background-position: 4px 44px, 15px 69px, 7px 47px; } }
+@media (prefers-reduced-motion: reduce) { .nav-links a.nav-giving:hover::after { animation: none; } }
 
 .nav-links a.nav-cta {
   background: var(--green-deep);
