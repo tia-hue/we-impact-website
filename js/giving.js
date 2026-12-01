@@ -274,3 +274,33 @@
       .catch(function () { b.disabled = false; b.textContent = "Send to our team"; $("#hErr").innerHTML = 'Something went wrong. Please email <a href="mailto:info@we-impact.com">info@we-impact.com</a>.'; });
   });
 })();
+
+// ---------- Winter: gentle snowfall (1 Dec 2026) ----------
+(function () {
+  "use strict";
+  var still = /[?&]static/.test(location.search) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  // Snow
+  if (!still) {
+    var cv = document.createElement("canvas"); cv.className = "g-snow"; cv.setAttribute("aria-hidden", "true");
+    document.body.appendChild(cv);
+    var ctx = cv.getContext("2d"), W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
+    var N = function () { return Math.round(Math.min(170, (W * H) / 11000)); };
+    function size() { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); while (flakes.length < N()) flakes.push(mk(true)); flakes.length = N(); }
+    function mk(any) { var r = Math.random() * 2.6 + 1; return { x: Math.random() * W, y: any ? Math.random() * H : -10, r: r, s: 0.3 + r * 0.32, w: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.5 }; }
+    size(); addEventListener("resize", size);
+    var t0 = performance.now(), on = true;
+    document.addEventListener("visibilitychange", function () { on = !document.hidden; if (on) { t0 = performance.now(); requestAnimationFrame(step); } });
+    function step(t) {
+      if (!on) return;
+      var dt = Math.min(50, t - t0) / 16.7; t0 = t;
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < flakes.length; i++) {
+        var f = flakes[i]; f.w += 0.012 * dt; f.y += f.s * dt; f.x += Math.sin(f.w) * 0.35 * dt;
+        if (f.y > H + 10) { flakes[i] = mk(false); continue; }
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fillStyle = "rgba(255,255,255," + f.a + ")"; ctx.shadowColor = "rgba(20,55,38,.25)"; ctx.shadowBlur = 2; ctx.fill();
+      }
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+})();
