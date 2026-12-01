@@ -25,7 +25,7 @@
   var MEMBERS = [
     { id: "nana", label: "Nana", sub: "the grandmother", sizes: { "Laptop or computer": "Any", "Shirt or top": "XL", "Pants": "XL", "Shoes": "8", "Jacket or hoodie": "XL", "Pajamas": "XL", "Socks & underwear": "XL" },
       wish: ["Laptop or computer", "Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Socks & underwear"] },
-    { id: "g15", label: "Lilly", sub: "girl, 15", sizes: { "Shirt or top": "Small", "Pants": "12", "Shoes": "8.5", "Jacket or hoodie": "Small", "Pajamas": "Small", "Socks & underwear": "Small" }, priv: true },
+    { id: "g15", label: "Lilly", sub: "girl, 15", sizes: { "Shirt or top": "Small", "Pants": "12", "Shoes": "8.5", "Jacket or hoodie": "Small", "Pajamas": "Small", "Socks & underwear": "Small", "Bras": "36B" }, wish: ["Shirt or top", "Pants", "Shoes", "Bras", "Jacket or hoodie", "Pajamas", "Socks & underwear"] },
     { id: "b14", label: "Angel", sub: "boy, 14", sizes: { "Shirt or top": "Large", "Pants": "36/38", "Shoes": "7", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
     { id: "g13", label: "Carmen", sub: "girl, 13", sizes: { "Shirt or top": "Large", "Pants": "13/14", "Shoes": "9.5", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
     { id: "g11", label: "Sarita", sub: "girl, 11", sizes: { "Shirt or top": "Large", "Pants": "14 (baggy fit)", "Shoes": "8.5", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
@@ -33,8 +33,8 @@
   ];
   var GIFTS = {"g15": ["A tablet", "Portable charger", "USB-C charging cable", "Wired headphones", "Squishmallows", "A bike", "Cashmere Haze body mist (Victoria's Secret)", "Valentino perfume (pink, in a clear block bottle)", "Lip gloss set", "Eyeshadow palette", "Makeup bag with brushes", "Skincare set", "Hair tools (straightener or curling wand)", "Jewelry", "Backpack", "Gift cards (Target, Sephora, Ulta)"], "b14": ["A tablet", "Electric scooter or bike", "PS5", "Cologne", "Squishmallows", "Portable charger", "Wired headphones", "Sneakers", "Basketball or football", "Hoodie from a favorite brand", "Video games", "Backpack", "Gift cards (Target, Nike, Foot Locker, GameStop)"], "g13": ["A tablet", "Fujifilm Instax Mini 12 instant camera", "Electric dirt bike", "Wired headphones", "Squishmallows", "Coloring books", "Colored pencils and markers", "Perfume (Bath & Body Works or Victoria's Secret)", "A phone", "Portable charger", "Lip gloss set", "Eyeshadow palette", "Nail polish kit", "Hair accessories", "Backpack", "Gift cards (Target, Claire's, Ulta)"], "g11": ["A tablet", "Bracelet-making kit", "Bejeweled kit", "Wired headphones", "Squishmallows", "A bike", "Portable charger", "Lip gloss set", "Kids' makeup kit", "Nail polish kit", "Art supplies", "Hair accessories", "Backpack", "Gift cards (Target, Claire's)"], "by": ["A tablet", "Wired headphones", "Squishmallows", "A bike", "Cologne", "Anything soccer or Spider-Man", "Portable charger", "Soccer ball and cleats", "Spider-Man toys and LEGO sets", "Nerf blaster", "Video games", "Sneakers", "Backpack", "Gift cards (Target, GameStop)"]};
   var KIDWISH = ["Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear"];
-  var WL = { "Laptop or computer": "A laptop", "Shirt or top": "Shirts or tops", "Pants": "Pants", "Shoes": "Shoes", "Jacket or hoodie": "A warm hoodie or jacket", "Pajamas": "Pajamas", "Socks & underwear": "Socks & underwear" };
-  var TYPES = ["Christmas gift", "Laptop or computer", "Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear", "Other necessity"];
+  var WL = { "Laptop or computer": "A laptop", "Shirt or top": "Shirts or tops", "Pants": "Pants", "Shoes": "Shoes", "Jacket or hoodie": "A warm hoodie or jacket", "Pajamas": "Pajamas", "Socks & underwear": "Socks & underwear", "Bras": "Bras" };
+  var TYPES = ["Christmas gift", "Laptop or computer", "Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear", "Bras", "Other necessity"];
   var byId = {}; MEMBERS.forEach(function (m) { byId[m.id] = m; });
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -92,7 +92,7 @@
         var have = state.items.some(function (it) { return it.member === id && it.type === "Christmas gift" && it.desc === g; });
         return '<button type="button" class="g-wi g-gift' + (have ? " on" : "") + '" data-wm="' + id + '" data-wt="Christmas gift" data-wg="' + esc(g) + '"><span>' + (have ? "&#10003;" : "+") + "</span>" + esc(g) + "</button>";
       }).join("");
-      return '<div class="g-wp"><div class="g-wp-h">' + esc(m.id === "nana" ? "Nana's wish list" : m.label + "'s wish list") + "<small>Tap what you bought</small></div>" + (gl ? '<div class="g-wp-s">Christmas wishes</div><div class="g-wp-l">' + gl + '</div><div class="g-wp-s">Clothes &amp; shoes</div>' : "") + "<div class=\"g-wp-l\">" + list + "</div>" + (m.priv ? '<p class="g-help" style="margin:.6rem 0 0">Lilly has one more private size. We will share it with you by email after you schedule.</p>' : "") + "</div>";
+      return '<div class="g-wp"><div class="g-wp-h">' + esc(m.id === "nana" ? "Nana's wish list" : m.label + "'s wish list") + "<small>Tap what you bought</small></div>" + (gl ? '<div class="g-wp-s">Christmas wishes</div><div class="g-wp-l">' + gl + '</div><div class="g-wp-s">Clothes &amp; shoes</div>' : "") + "<div class=\"g-wp-l\">" + list + "</div>" + "" + "</div>";
     }).join("");
   }
   if (wishBox) wishBox.addEventListener("click", function (e) {
@@ -238,7 +238,6 @@
       "Family members": Object.keys(who).join("; "),
       "Items": Object.keys(who).map(function (k) { return k + ": " + who[k].join(" | "); }).join("\n"),
       "Item count": state.items.reduce(function (s, it) { return s + (+it.qty || 0); }, 0),
-      "Private size needed": state.items.some(function (it) { return it.member === "g15"; }) ? "Yes — send the private size to this donor" : "No",
       "Requested date": fmt(dIn.value), "Requested window": wIn.value,
       "Pickup address": v("#gAddr") + (v("#gApt") ? ", " + v("#gApt") : "") + ", " + v("#gCity") + ", CA " + v("#gZip"),
       "Pickup instructions": v("#gInst") || "—",
