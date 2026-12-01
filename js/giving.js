@@ -29,11 +29,12 @@
     { id: "b14", label: "Angel", sub: "boy, 14", sizes: { "Shirt or top": "Large", "Pants": "36/38", "Shoes": "7", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
     { id: "g13", label: "Carmen", sub: "girl, 13", sizes: { "Shirt or top": "Large", "Pants": "13/14", "Shoes": "9.5", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
     { id: "g11", label: "Sarita", sub: "girl, 11", sizes: { "Shirt or top": "Large", "Pants": "14 (baggy fit)", "Shoes": "8.5", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
-    { id: "by", label: "Damian", sub: "boy, the youngest", sizes: { "Shirt or top": "Kids' M", "Pants": "14/16", "Shoes": "Kids' 6", "Jacket or hoodie": "Kids' M", "Pajamas": "Kids' M", "Socks & underwear": "Kids' M" } }
+    { id: "by", label: "Damian", sub: "boy, 11", sizes: { "Shirt or top": "Kids' M", "Pants": "14/16", "Shoes": "Kids' 6", "Jacket or hoodie": "Kids' M", "Pajamas": "Kids' M", "Socks & underwear": "Kids' M" } }
   ];
+  var GIFTS = {"g15": ["Portable charger", "USB-C charging cable", "Wired headphones", "Squishmallows", "A bike", "Cashmere Haze body mist (Victoria's Secret)", "Valentino perfume (pink, in a clear block bottle)"], "b14": ["Electric scooter or bike", "PS5 or a tablet", "Cologne", "Squishmallows"], "g13": ["Fujifilm Instax Mini 12 instant camera", "Electric dirt bike", "Wired headphones", "Squishmallows", "Coloring books", "Colored pencils and markers", "Perfume (Bath & Body Works or Victoria's Secret)", "A phone"], "g11": ["A tablet", "Bracelet-making kit", "Bejeweled kit", "Wired headphones", "Squishmallows", "A bike"], "by": ["A tablet", "Wired headphones", "Squishmallows", "A bike", "Cologne", "Anything soccer or Spider-Man"]};
   var KIDWISH = ["Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear"];
   var WL = { "Laptop or computer": "A laptop", "Shirt or top": "Shirts or tops", "Pants": "Pants", "Shoes": "Shoes", "Jacket or hoodie": "A warm hoodie or jacket", "Pajamas": "Pajamas", "Socks & underwear": "Socks & underwear" };
-  var TYPES = ["Laptop or computer", "Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear", "Other necessity"];
+  var TYPES = ["Christmas gift", "Laptop or computer", "Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear", "Other necessity"];
   var byId = {}; MEMBERS.forEach(function (m) { byId[m.id] = m; });
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -87,15 +88,19 @@
         var have = state.items.some(function (it) { return it.member === id && it.type === t; });
         return '<button type="button" class="g-wi' + (have ? " on" : "") + '" data-wm="' + id + '" data-wt="' + esc(t) + '"><span>' + (have ? "&#10003;" : "+") + "</span>" + esc(WL[t] || t) + (m.sizes[t] && m.sizes[t] !== "Any" ? " <i>" + esc(m.sizes[t]) + "</i>" : "") + "</button>";
       }).join("");
-      return '<div class="g-wp"><div class="g-wp-h">' + esc(m.id === "nana" ? "Nana's wish list" : m.label + "'s wish list") + "<small>Tap what you bought</small></div><div class=\"g-wp-l\">" + list + "</div>" + (m.priv ? '<p class="g-help" style="margin:.6rem 0 0">Lilly has one more private size. We will share it with you by email after you schedule.</p>' : "") + "</div>";
+      var gl = (GIFTS[id] || []).map(function (g) {
+        var have = state.items.some(function (it) { return it.member === id && it.type === "Christmas gift" && it.desc === g; });
+        return '<button type="button" class="g-wi g-gift' + (have ? " on" : "") + '" data-wm="' + id + '" data-wt="Christmas gift" data-wg="' + esc(g) + '"><span>' + (have ? "&#10003;" : "+") + "</span>" + esc(g) + "</button>";
+      }).join("");
+      return '<div class="g-wp"><div class="g-wp-h">' + esc(m.id === "nana" ? "Nana's wish list" : m.label + "'s wish list") + "<small>Tap what you bought</small></div>" + (gl ? '<div class="g-wp-s">Christmas wishes</div><div class="g-wp-l">' + gl + '</div><div class="g-wp-s">Clothes &amp; shoes</div>' : "") + "<div class=\"g-wp-l\">" + list + "</div>" + (m.priv ? '<p class="g-help" style="margin:.6rem 0 0">Lilly has one more private size. We will share it with you by email after you schedule.</p>' : "") + "</div>";
     }).join("");
   }
   if (wishBox) wishBox.addEventListener("click", function (e) {
     var b = e.target.closest(".g-wi"); if (!b) return;
-    var id = b.dataset.wm, t = b.dataset.wt, idx = -1;
-    state.items.forEach(function (it, i) { if (it.member === id && it.type === t) idx = i; });
+    var id = b.dataset.wm, t = b.dataset.wt, g = b.dataset.wg || "", idx = -1;
+    state.items.forEach(function (it, i) { if (it.member === id && it.type === t && (!g || it.desc === g)) idx = i; });
     if (idx > -1) state.items.splice(idx, 1);
-    else state.items.push({ member: id, type: t, size: byId[id].sizes[t] || "", qty: 1, desc: "", notes: "" });
+    else state.items.push({ member: id, type: t, size: g ? "N/A" : (byId[id].sizes[t] || ""), qty: 1, desc: g, notes: "" });
     renderItems(); save();
     if (idx < 0) { var rows = itemsBox.querySelectorAll(".g-item"); var last = rows[rows.length - 1]; if (last) { var d = last.querySelector('[data-k="desc"]'); if (d) d.focus({ preventScroll: true }); } }
   });

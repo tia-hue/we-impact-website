@@ -208,3 +208,8 @@ html.n-still .g-emb img.h{animation:none}
 .g-wi i{font-style:normal;color:rgba(250,246,236,.6);font-size:.78rem}
 .g-wi:hover{border-color:#D9C28A}
 .g-wi.on{background:#B89A5A;border-color:#B89A5A;color:#0f3d27}.g-wi.on span,.g-wi.on i{color:#0f3d27}
+
+.g-wp-s{font:700 .62rem/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#D9C28A;margin:.4rem 0 .5rem}
+.g-wp-l+.g-wp-s{margin-top:.9rem}
+.g-gift{border-color:rgba(217,194,138,.55)}
+.g-wl2{margin-top:-.4rem}
