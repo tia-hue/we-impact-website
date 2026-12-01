@@ -156,7 +156,7 @@
 @media(max-width:980px){.g-path{grid-template-columns:1fr}.g-ways,.g-fam{grid-template-columns:repeat(2,1fr)}.g-story-grid,.g-house{grid-template-columns:1fr;gap:2.6rem}.g-story-photo{max-width:520px;margin:0 auto}}
 @media(max-width:640px){
   .g-hero{min-height:auto;padding:430px 0 3.6rem}
-  .g-bg{background:linear-gradient(180deg,rgba(12,42,27,.35) 0,rgba(12,42,27,0) 70px,rgba(12,42,27,0) 330px,rgba(12,42,27,.92) 470px,#0c2a1b 540px),url(../assets/giving/family-kids.jpg?v=1) 6% 0/150% auto no-repeat,#0c2a1b}
+  .g-bg{background:linear-gradient(180deg,rgba(12,42,27,.75) 0,rgba(12,42,27,.5) 150px,rgba(12,42,27,0) 215px,rgba(12,42,27,0) 330px,rgba(12,42,27,.92) 470px,#0c2a1b 540px),url(../assets/giving/family-kids.jpg?v=1) 6% 0/150% auto no-repeat,#0c2a1b}
   .g-hero .nh-eb{font-size:.64rem;letter-spacing:.2em}
   .g-hero h1{font-size:2rem}.g-hero .nh-lead{font-size:1rem}.g-ask{font-size:1.15rem}
   .g-scroll{display:none}
@@ -167,4 +167,27 @@
   .g-nav{flex-direction:column-reverse;align-items:stretch}.g-nav .btn{width:100%;text-align:center}
   .g-house-form{padding:1.4rem}
   .g-story{padding:4rem 0}.g-story-photo:before{inset:-10px 10px 10px -10px}
+}
+
+/* The Impact of Giving mark: emblem + Santa hat (LOCKED by Tia 1 Dec 2026) */
+.g-mark{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.g-emb{position:relative;width:92px}
+.g-emb img.e{width:92px;display:block;filter:drop-shadow(0 4px 16px rgba(0,0,0,.35))}
+.g-emb img.h{position:absolute;width:86px;left:22px;top:-40px;transform:rotate(16deg);transform-origin:20% 90%;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));animation:gHat 4.5s ease-in-out infinite}
+@keyframes gHat{0%,100%{transform:rotate(16deg)}50%{transform:rotate(10deg)}}
+html.n-still .g-emb img.h{animation:none}
+.g-mt{font:500 clamp(1.7rem,3vw,2.3rem)/1.1 "Playfair Display",Georgia,serif;color:#FAF6EC;margin-top:1rem;text-shadow:0 2px 18px rgba(0,0,0,.35);white-space:nowrap}
+.g-mt em{color:#E6D3A3;font-style:italic}
+.g-hero h1{font-size:clamp(2rem,3.6vw,3.1rem)}
+@media(min-width:981px){
+  .g-hero{min-height:max(94vh,960px);align-items:center;padding:0 0 3rem}
+  .g-hero .g-in{margin:0 5% 0 auto;max-width:600px;text-align:left;padding-top:230px}
+  .g-hero .nh-ctas{justify-content:flex-start}
+  .g-hero .g-ask,.g-hero .nh-lead{margin-left:0}
+  .g-bg{background:linear-gradient(90deg,rgba(10,38,25,.05) 0%,rgba(10,38,25,.1) 40%,rgba(10,38,25,.78) 60%,rgba(10,38,25,.9) 100%),linear-gradient(180deg,rgba(10,38,25,.5) 0%,rgba(10,38,25,0) 18%,rgba(10,38,25,0) 70%,rgba(10,38,25,.85) 100%),url(../assets/giving/family-kids.jpg?v=1) 0% 28%/cover}
+}
+@media(max-width:980px) and (min-width:641px){.g-mark{top:60px}.g-hero{padding-top:15rem}}
+@media(max-width:640px){
+  .g-mark{top:18px}.g-emb,.g-emb img.e{width:60px}.g-emb img.h{width:56px;left:15px;top:-26px}.g-mt{font-size:1.35rem;margin-top:.6rem}
+  .g-hero{padding-top:450px}
 }
