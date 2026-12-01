@@ -23,13 +23,16 @@
   };
 
   var MEMBERS = [
-    { id: "nana", label: "Nana", sub: "the grandmother", sizes: { "Shirt or top": "XL", "Pants": "XL", "Shoes": "8", "Laptop or computer": "Any size" } },
-    { id: "g15", label: "Granddaughter, 15", sub: "", sizes: { "Shirt or top": "Small", "Pants": "12", "Shoes": "8.5" }, priv: true },
-    { id: "b14", label: "Grandson, 14", sub: "", sizes: { "Shirt or top": "Large", "Pants": "36/38", "Shoes": "7" } },
-    { id: "g13", label: "Granddaughter, 13", sub: "", sizes: { "Shirt or top": "Large", "Pants": "13/14", "Shoes": "9.5" } },
-    { id: "g11", label: "Granddaughter, 11", sub: "", sizes: { "Shirt or top": "Large", "Pants": "14 (baggy fit)", "Shoes": "8.5" } },
-    { id: "by", label: "Grandson, the youngest", sub: "", sizes: { "Shirt or top": "Kids' M", "Pants": "14/16", "Shoes": "Kids' 6" } }
+    { id: "nana", label: "Nana", sub: "the grandmother", sizes: { "Laptop or computer": "Any", "Shirt or top": "XL", "Pants": "XL", "Shoes": "8", "Jacket or hoodie": "XL", "Pajamas": "XL", "Socks & underwear": "XL" },
+      wish: ["Laptop or computer", "Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Socks & underwear"] },
+    { id: "g15", label: "Lilly", sub: "girl, 15", sizes: { "Shirt or top": "Small", "Pants": "12", "Shoes": "8.5", "Jacket or hoodie": "Small", "Pajamas": "Small", "Socks & underwear": "Small" }, priv: true },
+    { id: "b14", label: "Angel", sub: "boy, 14", sizes: { "Shirt or top": "Large", "Pants": "36/38", "Shoes": "7", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
+    { id: "g13", label: "Carmen", sub: "girl, 13", sizes: { "Shirt or top": "Large", "Pants": "13/14", "Shoes": "9.5", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
+    { id: "g11", label: "Sarita", sub: "girl, 11", sizes: { "Shirt or top": "Large", "Pants": "14 (baggy fit)", "Shoes": "8.5", "Jacket or hoodie": "Large", "Pajamas": "Large", "Socks & underwear": "Large" } },
+    { id: "by", label: "Damian", sub: "boy, the youngest", sizes: { "Shirt or top": "Kids' M", "Pants": "14/16", "Shoes": "Kids' 6", "Jacket or hoodie": "Kids' M", "Pajamas": "Kids' M", "Socks & underwear": "Kids' M" } }
   ];
+  var KIDWISH = ["Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear"];
+  var WL = { "Laptop or computer": "A laptop", "Shirt or top": "Shirts or tops", "Pants": "Pants", "Shoes": "Shoes", "Jacket or hoodie": "A warm hoodie or jacket", "Pajamas": "Pajamas", "Socks & underwear": "Socks & underwear" };
   var TYPES = ["Laptop or computer", "Shirt or top", "Pants", "Shoes", "Jacket or hoodie", "Pajamas", "Socks & underwear", "Other necessity"];
   var byId = {}; MEMBERS.forEach(function (m) { byId[m.id] = m; });
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -56,13 +59,13 @@
   var chips = $("#gChips"), itemsBox = $("#gItems");
   MEMBERS.forEach(function (m) {
     var b = document.createElement("button"); b.type = "button"; b.className = "g-chip"; b.setAttribute("aria-pressed", "false"); b.dataset.m = m.id;
-    b.textContent = m.id === "nana" ? "Nana (the grandmother)" : m.label;
+    b.textContent = m.id === "nana" ? "Nana (the grandmother)" : m.label + ", " + m.sub;
     b.addEventListener("click", function () { toggleMember(m.id); });
     chips.appendChild(b);
   });
   function toggleMember(id, forceOn) {
     var i = state.members.indexOf(id);
-    if (i < 0) { state.members.push(id); if (!state.items.some(function (it) { return it.member === id; })) addItem(id); }
+    if (i < 0) { state.members.push(id); }
     else if (!forceOn) { state.members.splice(i, 1); state.items = state.items.filter(function (it) { return it.member !== id; }); }
     syncChips(); renderItems(); save();
   }
@@ -75,11 +78,33 @@
     var t0 = m === "nana" && !state.items.some(function (x) { return x.type === "Laptop or computer"; }) ? "Shirt or top" : "Shirt or top";
     state.items.push({ member: m, type: t0, size: m && byId[m] ? (byId[m].sizes[t0] || "") : "", qty: 1, desc: "", notes: "" });
   }
+  var wishBox = document.getElementById("gWish");
+  function renderWish() {
+    if (!wishBox) return;
+    wishBox.innerHTML = state.members.map(function (id) {
+      var m = byId[id]; if (!m) return "";
+      var list = (m.wish || KIDWISH).map(function (t) {
+        var have = state.items.some(function (it) { return it.member === id && it.type === t; });
+        return '<button type="button" class="g-wi' + (have ? " on" : "") + '" data-wm="' + id + '" data-wt="' + esc(t) + '"><span>' + (have ? "&#10003;" : "+") + "</span>" + esc(WL[t] || t) + (m.sizes[t] && m.sizes[t] !== "Any" ? " <i>" + esc(m.sizes[t]) + "</i>" : "") + "</button>";
+      }).join("");
+      return '<div class="g-wp"><div class="g-wp-h">' + esc(m.id === "nana" ? "Nana's wish list" : m.label + "'s wish list") + "<small>Tap what you bought</small></div><div class=\"g-wp-l\">" + list + "</div>" + (m.priv ? '<p class="g-help" style="margin:.6rem 0 0">Lilly has one more private size. We will share it with you by email after you schedule.</p>' : "") + "</div>";
+    }).join("");
+  }
+  if (wishBox) wishBox.addEventListener("click", function (e) {
+    var b = e.target.closest(".g-wi"); if (!b) return;
+    var id = b.dataset.wm, t = b.dataset.wt, idx = -1;
+    state.items.forEach(function (it, i) { if (it.member === id && it.type === t) idx = i; });
+    if (idx > -1) state.items.splice(idx, 1);
+    else state.items.push({ member: id, type: t, size: byId[id].sizes[t] || "", qty: 1, desc: "", notes: "" });
+    renderItems(); save();
+    if (idx < 0) { var rows = itemsBox.querySelectorAll(".g-item"); var last = rows[rows.length - 1]; if (last) { var d = last.querySelector('[data-k="desc"]'); if (d) d.focus({ preventScroll: true }); } }
+  });
   function renderItems() {
+    renderWish();
     itemsBox.innerHTML = "";
     var ab = document.getElementById("gAdd"); if (ab) ab.textContent = state.items.length ? "+ Add another item" : "+ Add an item";
     state.items.forEach(function (it, i) {
-      var opts = '<option value="">Choose</option>' + MEMBERS.map(function (m) { return '<option value="' + m.id + '"' + (it.member === m.id ? " selected" : "") + ">" + esc(m.id === "nana" ? "Nana (the grandmother)" : m.label) + "</option>"; }).join("");
+      var opts = '<option value="">Choose</option>' + MEMBERS.map(function (m) { return '<option value="' + m.id + '"' + (it.member === m.id ? " selected" : "") + ">" + esc(m.id === "nana" ? "Nana (the grandmother)" : m.label + ", " + m.sub) + "</option>"; }).join("");
       var topts = TYPES.map(function (t) { return "<option" + (it.type === t ? " selected" : "") + ">" + t + "</option>"; }).join("");
       var d = document.createElement("div"); d.className = "g-item"; d.dataset.i = i;
       d.innerHTML = '<div class="g-item-h"><span>Item ' + (i + 1) + "</span>" + (state.items.length > 1 ? '<button type="button" class="g-rm">Remove</button>' : "") + "</div>" +
@@ -88,9 +113,9 @@
         '<div class="g-f"><label>Item</label><select data-k="type">' + topts + "</select></div>" +
         '<div class="g-f"><label>Size</label><input data-k="size" value="' + esc(it.size) + '" required></div>' +
         '<div class="g-f"><label>Qty</label><input data-k="qty" type="number" min="1" max="50" value="' + esc(it.qty) + '" required></div></div>' +
-        '<div class="g-row"><div class="g-f"><label>Description</label><input data-k="desc" value="' + esc(it.desc) + '" placeholder="e.g. navy hoodie, black sneakers" required></div>' +
+        '<div class="g-row"><div class="g-f"><label>Description</label><input data-k="desc" value="' + esc(it.desc) + '" placeholder="Describe it, e.g. navy hoodie" required></div>' +
         '<div class="g-f"><label>Notes <span>(optional)</span></label><input data-k="notes" value="' + esc(it.notes) + '"></div></div>' +
-        (it.member === "g15" ? '<p class="g-help" style="margin:-.4rem 0 .8rem">She has one more private size. We will share it with you by email after you schedule.</p>' : "");
+        "";
       itemsBox.appendChild(d);
     });
   }
@@ -154,7 +179,7 @@
     var good = true, first = null;
     var chk = function (el, ok) { if (!req(el, ok)) { good = false; first = first || el; } };
     if (n === 1) {
-      if (!state.items.length) { addItem(); renderItems(); }
+      if (!state.items.length) { var eb = document.getElementById("gErr1"); if (eb) eb.textContent = state.members.length ? "Tap at least one item on the wish list." : "Choose who you shopped for, then tap what you bought."; return false; } else { var eb2 = document.getElementById("gErr1"); if (eb2) eb2.textContent = ""; }
       $$(".g-item", itemsBox).forEach(function (row) {
         chk($('[data-k="member"]', row), !!$('[data-k="member"]', row).value);
         chk($('[data-k="size"]', row), !!$('[data-k="size"]', row).value.trim());
@@ -182,7 +207,7 @@
   function review() {
     var who = {}; state.items.forEach(function (it) { (who[it.member] = who[it.member] || []).push(it); });
     var html = '<section><button type="button" data-goto="1">Edit</button><h4>Your donation</h4>' + Object.keys(who).map(function (m) {
-      return "<p><b>" + esc(byId[m] ? (m === "nana" ? "Nana (the grandmother)" : byId[m].label) : m) + "</b></p><ul>" + who[m].map(function (it) { return "<li>" + esc(it.qty) + " × " + esc(it.type) + ", size " + esc(it.size) + " · " + esc(it.desc) + (it.notes ? " <i>(" + esc(it.notes) + ")</i>" : "") + "</li>"; }).join("") + "</ul>";
+      return "<p><b>" + esc(byId[m] ? (m === "nana" ? "Nana (the grandmother)" : byId[m].label + ", " + byId[m].sub) : m) + "</b></p><ul>" + who[m].map(function (it) { return "<li>" + esc(it.qty) + " × " + esc(it.type) + ", size " + esc(it.size) + " · " + esc(it.desc) + (it.notes ? " <i>(" + esc(it.notes) + ")</i>" : "") + "</li>"; }).join("") + "</ul>";
     }).join("") + "</section>";
     html += '<section><button type="button" data-goto="2">Edit</button><h4>Requested pickup</h4><p>' + esc(fmt(dIn.value)) + " · " + esc(wIn.value) + "</p><p>" + esc(v("#gAddr")) + (v("#gApt") ? ", " + esc(v("#gApt")) : "") + ", " + esc(v("#gCity")) + " " + esc(v("#gZip")) + "</p>" + (v("#gInst") ? "<p><i>" + esc(v("#gInst")) + "</i></p>" : "") + "</section>";
     html += '<section><button type="button" data-goto="3">Edit</button><h4>Your details</h4><p>' + esc(v("#gFirst")) + " " + esc(v("#gLast")) + " · " + esc(v("#gEmail")) + " · " + esc(v("#gPhone")) + "</p></section>";
@@ -197,7 +222,7 @@
     var err = $("#gErr"); err.textContent = "";
     if (!$("#gAgree").checked) { err.textContent = "Please tick the box to confirm you understand the pickup time is a request."; return; }
     var ref = "IOG-" + Date.now().toString(36).toUpperCase().slice(-5);
-    var who = {}; state.items.forEach(function (it) { var k = byId[it.member] ? (it.member === "nana" ? "Nana (the grandmother)" : byId[it.member].label) : it.member; (who[k] = who[k] || []).push(it.qty + " × " + it.type + ", size " + it.size + " — " + it.desc + (it.notes ? " (" + it.notes + ")" : "")); });
+    var who = {}; state.items.forEach(function (it) { var k = byId[it.member] ? (it.member === "nana" ? "Nana (the grandmother)" : byId[it.member].label + " (" + byId[it.member].sub + ")") : it.member; (who[k] = who[k] || []).push(it.qty + " × " + it.type + ", size " + it.size + " — " + it.desc + (it.notes ? " (" + it.notes + ")" : "")); });
     var name = v("#gFirst") + " " + v("#gLast");
     var payload = {
       _subject: "Donation pickup request · " + fmt(dIn.value, { weekday: "short", month: "short", day: "numeric" }) + " " + wIn.value + " · " + name + " · " + ref,

@@ -195,3 +195,16 @@ html.n-still .g-emb img.h{animation:none}
 /* Winter: snowfall canvas */
 .g-snow{position:fixed;inset:0;pointer-events:none;z-index:40}
 
+
+/* Wish list panels in the scheduler + on the cards */
+.g-wl{margin:-.2rem 0 1rem;font-size:.86rem;line-height:1.5;color:#3d4a43}
+.g-wl span{display:block;font:700 .62rem/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8a6d2f;margin-bottom:.35rem}
+.g-wp{border:1px solid rgba(217,194,138,.35);border-radius:16px;padding:1rem 1.1rem;margin-bottom:1rem;background:rgba(184,154,90,.08);animation:gIn .4s ease}
+.g-wp-h{font:500 1.15rem "Playfair Display",Georgia,serif;color:#FAF6EC;margin-bottom:.7rem;display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.g-wp-h small{font:500 .75rem Inter,sans-serif;color:rgba(250,246,236,.6)}
+.g-wp-l{display:flex;flex-wrap:wrap;gap:.45rem}
+.g-wi{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;border:1px solid rgba(250,246,236,.3);background:transparent;color:#FAF6EC;font:500 .86rem Inter,sans-serif;cursor:pointer;transition:all .2s}
+.g-wi span{font-weight:700;color:#D9C28A}
+.g-wi i{font-style:normal;color:rgba(250,246,236,.6);font-size:.78rem}
+.g-wi:hover{border-color:#D9C28A}
+.g-wi.on{background:#B89A5A;border-color:#B89A5A;color:#0f3d27}.g-wi.on span,.g-wi.on i{color:#0f3d27}
