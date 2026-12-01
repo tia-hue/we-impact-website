@@ -1,13 +1,13 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Impact//Founding Members Night//EN
+PRODID:-//Impact//Impact Night//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:founding-members-night-20270121@we-impact.com
 DTSTAMP:20261201T000000Z
 DTSTART;VALUE=DATE:20270121
 DTEND;VALUE=DATE:20270122
-SUMMARY:Impact · Founding Members Night
+SUMMARY:Impact Night — The Founding Community
 DESCRIPTION:Impact Night: three Impact Talks, our 2026 Rising Leader on stage, and spotlight boards for our businesses, our Advisory Council and Board, and our members. Evening program. Venue to be announced. Details: https://we-impact.com/founding-night.html
 LOCATION:San Diego · venue to be announced
 URL:https://we-impact.com/founding-night.html
