@@ -91,5 +91,5 @@ body.gala-bg .story-split .story-copy .pull, #frank .pull{color:#e8d9b0;font-sty
 #frank .btn-follow{background:rgba(212,180,105,.22);border:1px solid rgba(232,217,176,.55);color:#f3e6c2;padding:.55rem 1.25rem;font-size:.85rem;box-shadow:none;backdrop-filter:blur(4px)}
 #frank .btn-follow:hover,#frank .btn-follow:focus-visible{background:rgba(212,180,105,.38);color:#fff}
 
-.guests-grid img{object-position:50% 22%}
+.guests-grid img{object-position:50% 14%}
 @media(max-width:760px){.guests-grid button:last-child:nth-child(odd){grid-column:span 2;aspect-ratio:16/7}}
