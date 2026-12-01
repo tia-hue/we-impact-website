@@ -7,7 +7,7 @@
   "use strict";
   var CONFIG = {
     endpoint: "https://formsubmit.co/ajax/f52ca603e6c8d6445c964b76509a766d",
-    firstPickup: "2026-12-05",          // first date donors can request
+    firstPickup: "2026-12-02",          // first date donors can request
     lastPickup: "2026-12-19",           // last date (everything reaches the family before Christmas)
     blackout: [],                       // e.g. ["2026-12-13"]
     windows: {                          // by weekday, 0 = Sunday
