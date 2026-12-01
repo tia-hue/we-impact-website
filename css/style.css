@@ -191,6 +191,8 @@ section[id], div[id] { scroll-margin-top: 84px; }
 .nav-links a:hover { color: var(--green-dark); background: var(--sage-soft); }
 
 .nav-links a.active { color: var(--green-deep); font-weight: 600; }
+.nav-links a.nav-giving { color: #8a6d2f; font-weight: 600; }
+.nav-links a.nav-giving:hover { color: var(--green-deep); }
 
 .nav-links a.nav-cta {
   background: var(--green-deep);
@@ -213,14 +215,14 @@ section[id], div[id] { scroll-margin-top: 84px; }
 
 .nav-toggle svg { width: 26px; height: 26px; }
 
-/* Twelve links: tighten them slightly between the burger breakpoint and wide screens */
-@media (min-width: 1361px) and (max-width: 1560px) {
+/* Fourteen links: tighten them slightly between the burger breakpoint and wide screens */
+@media (min-width: 1501px) and (max-width: 1820px) {
   .nav-links { gap: 0.1rem; }
   .nav-links a { font-size: 0.86rem; padding: 0.55rem 0.42rem; }
   .nav-links a.nav-cta { margin-left: 0.35rem; padding: 0.6rem 1rem; }
 }
 
-@media (max-width: 1360px) {
+@media (max-width: 1500px) {
   .nav-toggle { display: block; }
   .nav-links {
     display: none;
@@ -2955,7 +2957,7 @@ body.gala-bg .nav-links a.active { color: var(--amber-soft); }
 body.gala-bg .nav-links a.nav-cta { background: var(--amber); color: #fff; }
 body.gala-bg .nav-toggle { color: var(--cream); }
 
-@media (max-width: 1360px) {
+@media (max-width: 1500px) {
   body.gala-bg .nav-links { background: #10291b; }
 }
 
