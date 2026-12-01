@@ -18,7 +18,8 @@
     zipMin: 91901, zipMax: 92199,       // San Diego County
     give: {                             // Square links for this campaign (set before launch)
       once: "https://square.link/u/Ftif9Omm",
-      monthly: "https://square.link/u/8kHiXiuW"
+      monthly: "https://square.link/u/8kHiXiuW",
+      biweekly: "https://square.link/u/DiMBoG7e"
     }
   };
 
@@ -46,7 +47,7 @@
   $$("[data-give]").forEach(function (a) {
     var url = CONFIG.give[a.getAttribute("data-give")];
     if (url) { a.href = url; }
-    else { a.href = "mailto:info@we-impact.com?subject=" + encodeURIComponent(a.getAttribute("data-give") === "monthly" ? "Monthly food sponsor - The Impact of Giving" : "Christmas gift - The Impact of Giving"); a.removeAttribute("target"); }
+    else { a.href = "mailto:info@we-impact.com?subject=" + encodeURIComponent(a.getAttribute("data-give") !== "once" ? "Sponsor - The Impact of Giving" : "Christmas gift - The Impact of Giving"); a.removeAttribute("target"); }
   });
 
   // FAQ date range
