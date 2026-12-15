@@ -184,3 +184,7 @@
 .v-prog.wide{grid-column:span 2}
 @media(max-width:1020px){.v-progs{grid-template-columns:repeat(2,1fr)}.v-prog.wide,.v-prog.feature{grid-column:span 2}}
 @media(max-width:600px){.v-progs{grid-template-columns:1fr}.v-prog.wide,.v-prog.feature{grid-column:auto}}
+/* Academy pathways: five cards in one row */
+.v-progs.v-five{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1020px){.v-progs.v-five{grid-template-columns:repeat(2,1fr)}.v-progs.v-five .v-prog:first-child{grid-column:span 2}}
+@media(max-width:600px){.v-progs.v-five{grid-template-columns:1fr}.v-progs.v-five .v-prog:first-child{grid-column:auto}}
