@@ -9,7 +9,7 @@
   var CONFIG = {
     endpoint: "https://formsubmit.co/ajax/f52ca603e6c8d6445c964b76509a766d",
     firstPickup: "2026-12-02",          // first date donors can request
-    lastPickup: "2027-01-10",           // extended 21 Dec: the campaign runs past Christmas
+    lastPickup: "2026-12-24",           // Tia 21 Dec: pickups through end of day Christmas Eve
     blackout: [],                       // e.g. ["2026-12-13"]
     windows: {                          // by weekday, 0 = Sunday
       // 21 Dec: every evening, hour by hour, 5–9 PM; weekend daytime kept
