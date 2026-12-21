@@ -5,15 +5,17 @@
 // Edit CONFIG to change pickup dates, time windows, service area or give links.
 (function () {
   "use strict";
+  var EVE = ["5:00 – 6:00 PM", "6:00 – 7:00 PM", "7:00 – 8:00 PM", "8:00 – 9:00 PM"];
   var CONFIG = {
     endpoint: "https://formsubmit.co/ajax/f52ca603e6c8d6445c964b76509a766d",
     firstPickup: "2026-12-02",          // first date donors can request
-    lastPickup: "2026-12-19",           // last date (everything reaches the family before Christmas)
+    lastPickup: "2027-01-10",           // extended 21 Dec: the campaign runs past Christmas
     blackout: [],                       // e.g. ["2026-12-13"]
     windows: {                          // by weekday, 0 = Sunday
-      0: ["1:00 – 4:00 PM"],
-      1: ["5:00 – 7:00 PM"], 2: ["5:00 – 7:00 PM"], 3: ["5:00 – 7:00 PM"], 4: ["5:00 – 7:00 PM"], 5: ["5:00 – 7:00 PM"],
-      6: ["10:00 AM – 12:00 PM", "1:00 – 4:00 PM"]
+      // 21 Dec: every evening, hour by hour, 5–9 PM; weekend daytime kept
+      0: ["10:00 AM – 12:00 PM", "1:00 – 4:00 PM"].concat(EVE),
+      1: EVE, 2: EVE, 3: EVE, 4: EVE, 5: EVE,
+      6: ["10:00 AM – 12:00 PM", "1:00 – 4:00 PM"].concat(EVE)
     },
     zipMin: 91901, zipMax: 92199,       // San Diego County
     give: {                             // Square links for this campaign (set before launch)
@@ -157,15 +159,17 @@
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var tm = new Date(today.getTime() + 86400000);
   var iso = function (d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
-  var minISO = iso(tm) > CONFIG.firstPickup ? iso(tm) : CONFIG.firstPickup;
+  var minISO = iso(today) > CONFIG.firstPickup ? iso(today) : CONFIG.firstPickup;
+  var startH = function (x) { var m = x.match(/^(\d+):(\d+)\s*(AM|PM)?/), h = +m[1]; var ap = m[3] || "PM"; if (ap === "PM" && h < 12) h += 12; if (ap === "AM" && h === 12) h = 0; return h + (+m[2]) / 60; };
+  var open = function (v) { var w = CONFIG.windows[D(v).getDay()] || []; if (v !== iso(today)) return w; var n = new Date(), now = n.getHours() + n.getMinutes() / 60; return w.filter(function (x) { return startH(x) > now; }); };
   dIn.min = minISO; dIn.max = CONFIG.lastPickup;
   $("#gDateHelp").textContent = "Pickups run " + fmt(minISO, { month: "short", day: "numeric" }) + " to " + fmt(CONFIG.lastPickup, { month: "short", day: "numeric" }) + ".";
-  function dateOk(v) { return v && v >= minISO && v <= CONFIG.lastPickup && CONFIG.blackout.indexOf(v) < 0 && (CONFIG.windows[D(v).getDay()] || []).length; }
+  function dateOk(v) { return v && v >= minISO && v <= CONFIG.lastPickup && CONFIG.blackout.indexOf(v) < 0 && open(v).length; }
   function fillWindows() {
     var v = dIn.value, keep = wIn.value;
     wIn.innerHTML = "";
     if (!dateOk(v)) { wIn.innerHTML = '<option value="">' + (v ? "No pickups that day" : "Choose a date first") + "</option>"; return; }
-    var w = CONFIG.windows[D(v).getDay()];
+    var w = open(v);
     wIn.innerHTML = '<option value="">Choose a window</option>' + w.map(function (x) { return "<option" + (x === keep ? " selected" : "") + ">" + x + "</option>"; }).join("");
   }
   dIn.addEventListener("change", function () { dIn.classList.toggle("bad", !!dIn.value && !dateOk(dIn.value)); $("#gDateHelp").classList.toggle("bad", !!dIn.value && !dateOk(dIn.value)); if (dIn.value && dateOk(dIn.value)) $("#gDateHelp").textContent = fmt(dIn.value) + "."; else if (dIn.value) $("#gDateHelp").textContent = "Please choose a date between " + fmt(minISO, { month: "short", day: "numeric" }) + " and " + fmt(CONFIG.lastPickup, { month: "short", day: "numeric" }) + "."; fillWindows(); save(); });
