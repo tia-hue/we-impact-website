@@ -172,7 +172,7 @@
     var w = open(v);
     wIn.innerHTML = '<option value="">Choose a window</option>' + w.map(function (x) { return "<option" + (x === keep ? " selected" : "") + ">" + x + "</option>"; }).join("");
   }
-  dIn.addEventListener("change", function () { dIn.classList.toggle("bad", !!dIn.value && !dateOk(dIn.value)); $("#gDateHelp").classList.toggle("bad", !!dIn.value && !dateOk(dIn.value)); if (dIn.value && dateOk(dIn.value)) $("#gDateHelp").textContent = fmt(dIn.value) + "."; else if (dIn.value) $("#gDateHelp").textContent = "Please choose a date between " + fmt(minISO, { month: "short", day: "numeric" }) + " and " + fmt(CONFIG.lastPickup, { month: "short", day: "numeric" }) + "."; fillWindows(); save(); });
+  dIn.addEventListener("change", function () { dIn.classList.toggle("bad", !!dIn.value && !dateOk(dIn.value)); $("#gDateHelp").classList.toggle("bad", !!dIn.value && !dateOk(dIn.value)); if (dIn.value && dateOk(dIn.value)) $("#gDateHelp").textContent = fmt(dIn.value) + "."; else if (dIn.value) $("#gDateHelp").textContent = "Please choose a date between " + fmt(minISO, { month: "short", day: "numeric" }) + " and " + fmt(CONFIG.lastPickup, { month: "short", day: "numeric" }) + ". Need a later date? Call (619) 541-2454 or email info@we-impact.com and we'll work with you."; fillWindows(); save(); });
   zIn.addEventListener("input", function () { zIn.value = zIn.value.replace(/\D/g, "").slice(0, 5); var h = $("#gZipHelp"); if (zIn.value.length === 5) { var ok = zipOk(zIn.value); h.textContent = ok ? "" : "We pick up in San Diego County. Email us if you're nearby."; h.classList.toggle("bad", !ok); } else h.textContent = ""; });
   function zipOk(z) { var n = +z; return /^\d{5}$/.test(z) && n >= CONFIG.zipMin && n <= CONFIG.zipMax; }
 
